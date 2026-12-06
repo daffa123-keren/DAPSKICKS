@@ -1,0 +1,15 @@
+{
+  "name": "dapkicks-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Backend REST API for DAPKICKS shoe store application",
+  "main": "dist/server.js",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "db:install": "tsx src/scripts/install-db.ts",
+    "seed:user": "tsx src/scripts/seed-user.ts",
+    "test": "node --import tsx --test src/tests/backend.test.ts"
+  }
+}
