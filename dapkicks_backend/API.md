@@ -40,7 +40,27 @@ npm run dev
 The seed command prompts for name, email, and a masked password. It never uses a
 default password and does not change an existing account. Copy `.env.example` to
 `.env` and configure the local MySQL connection, a JWT secret of at least 32
-bytes, and Cloudinary credentials before using image upload.
+bytes, and Cloudinary credentials before using image upload. Set `DB_SSL_CA` to
+the trusted CA certificate when the database requires TLS. Create the database
+named by `DB_NAME` before running `npm run db:install`.
+
+## Deploy to Vercel
+
+When importing this repository into Vercel, set the project **Root Directory**
+to `dapkicks_backend`. Vercel serves the Express application exported by
+`src/app.ts`; `src/start.ts` is only the local server launcher.
+
+Add the variables from `.env.example` in the Vercel project's Environment
+Variables settings (for each environment you deploy to). Do not upload `.env`.
+Use a MySQL host reachable from Vercel; `localhost` refers to the Vercel
+runtime, not your computer. Set `DB_NAME` to the existing database name on your
+provider. For Aiven, download the service CA certificate and set its PEM contents
+as `DB_SSL_CA`; TLS certificate verification remains enabled. Use a `JWT_SECRET`
+of at least 32 bytes. Cloudinary variables are needed for product image uploads.
+
+After deployment, verify `GET /health` and an API endpoint such as
+`GET /api/products`. The health route checks the API process only; database
+availability is exercised by database-backed endpoints.
 
 ## Authentication
 

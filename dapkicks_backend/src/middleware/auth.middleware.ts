@@ -1,7 +1,8 @@
 import type { RequestHandler } from "express";
 import jwt, { type SignOptions } from "jsonwebtoken";
 import { ApiError } from "./error.middleware";
-import type { AuthenticatedUser, UserRole } from "../types/auth";
+import type { AuthenticatedUser } from "../types/express";
+import type { UserRole } from "../types/auth";
 
 const jwtSecret = (): string => {
   const secret = process.env.JWT_SECRET;

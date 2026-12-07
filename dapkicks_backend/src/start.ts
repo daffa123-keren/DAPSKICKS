@@ -15,8 +15,9 @@ const startServer = async (): Promise<void> => {
     if (!process.env.JWT_SECRET || Buffer.byteLength(process.env.JWT_SECRET, "utf8") < 32) {
       throw new Error("JWT_SECRET must be configured with at least 32 bytes.");
     }
-    if (process.env.DB_NAME !== "dapkicks") {
-      throw new Error("DB_NAME must be set to dapkicks.");
+    const configuredDatabase = process.env.DB_NAME;
+    if (!configuredDatabase) {
+      throw new Error("DB_NAME must be configured.");
     }
     if (!Number.isInteger(PORT) || PORT < 1 || PORT > 65535) {
       throw new Error("PORT must be a valid TCP port.");
@@ -32,8 +33,8 @@ const startServer = async (): Promise<void> => {
     } finally {
       connection.release();
     }
-    if (selectedDatabase !== "dapkicks") {
-      throw new Error("The configured MySQL connection is not using the dapkicks database.");
+    if (selectedDatabase !== configuredDatabase) {
+      throw new Error("The configured MySQL connection is not using DB_NAME.");
     }
 
     const server = app.listen(PORT, () => {

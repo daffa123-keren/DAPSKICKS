@@ -7,8 +7,8 @@ dotenv.config();
 
 const installDatabase = async (): Promise<void> => {
   const configuredName = process.env.DB_NAME;
-  if (configuredName !== "dapkicks") {
-    throw new Error("DB_NAME must be set to dapkicks before installing the schema.");
+  if (!configuredName) {
+    throw new Error("DB_NAME must be configured before installing the schema.");
   }
 
   const schema = await readFile(resolve(process.cwd(), "database", "schema.sql"), "utf8");
@@ -17,7 +17,7 @@ const installDatabase = async (): Promise<void> => {
     for (const statement of schema.split(";").map((part) => part.trim()).filter(Boolean)) {
       await connection.query(statement);
     }
-    console.log("DAPKICKS schema installed. Existing tables and rows were not dropped.");
+    console.log(`DAPKICKS schema installed in ${configuredName}. Existing tables and rows were not dropped.`);
   } finally {
     connection.release();
     await database.end();
