@@ -167,8 +167,9 @@ restores stock within the same transaction and cannot be repeated.
 
 ## Health and error codes
 
-`GET /health` checks that the API process is responding. Startup also verifies
-the MySQL connection and selected database. Common error codes are `400`
+`GET /` and `GET /health` confirm that the API process is responding; the
+backend does not serve the frontend application. Database connectivity is
+verified by database-backed endpoints. Common error codes are `400`
 (malformed request), `401` (missing/invalid token), `403` (role denied), `404`
 (not found), `409` (duplicate, stock conflict, or invalid transition), `413`
 (oversized image), and `422` (validation).

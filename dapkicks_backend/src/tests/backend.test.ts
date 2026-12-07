@@ -128,6 +128,10 @@ after(async () => {
 });
 
 test("authentication, authorization, catalog, image upload, checkout, and order transitions", async () => {
+  const rootResponse = await api("/");
+  assert.equal(rootResponse.status, 200);
+  assert.equal(rootResponse.body.success, true);
+
   const registerResponse = await api("/api/auth/register", {
     method: "POST",
     body: { name: "Test Customer", email: customerEmail, password: customerPassword, role: "admin" },
